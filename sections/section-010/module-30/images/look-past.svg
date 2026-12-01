@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Looking past the last change to a line</title>
+  <desc id="desc">Commit 32dd03f writes line 4 as "2. Match the speed of the station." Commit cf43fac changes it to "2. Match the speed of the station: 0.1 m/s." git blame on HEAD names cf43fac. git blame on cf43fac~1 names 32dd03f.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .hash { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .who { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .when { fill: #e6efff; stroke: #3b6fd8; stroke-width: 1.5; }
+    .num { fill: #f3e8ff; stroke: #805ad5; stroke-width: 1.5; }
+    .main { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .commit { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 2; fill: none; }
+    .arrow { stroke: #7b8494; stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/></marker></defs>
+  <path class="line" d="M 200 110 L 580 110"/>
+  <circle class="commit" cx="200" cy="110" r="16"/>
+  <circle class="main" cx="580" cy="110" r="16"/>
+  <text class="code" x="200" y="80" text-anchor="middle">32dd03f</text>
+  <text class="code" x="580" y="80" text-anchor="middle">cf43fac (HEAD)</text>
+  <text class="code" x="200" y="150" text-anchor="middle">2. Match the speed</text>
+  <text class="code" x="200" y="168" text-anchor="middle">of the station.</text>
+  <text class="code" x="580" y="150" text-anchor="middle">2. Match the speed</text>
+  <text class="code" x="580" y="168" text-anchor="middle">of the station: 0.1 m/s.</text>
+  <path class="arrow" d="M 580 230 L 580 190"/>
+  <text class="label" x="580" y="250" text-anchor="middle">git blame -L 4,4 docking.md</text>
+  <path class="arrow" d="M 200 230 L 200 190"/>
+  <text class="label" x="200" y="250" text-anchor="middle">git blame -L 4,4 cf43fac~1 -- docking.md</text>
+  <text class="label" x="40" y="36">Line 4 of docking.md: the newest change hides the commit that first wrote the line.</text>
+</svg>

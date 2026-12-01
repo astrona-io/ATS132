@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The history of orbit as a graph</title>
+  <desc id="desc">Six circles in a row from left to right, oldest first: 585aa6c, 420a54b, 32dd03f, 83e6701, 9519be4 with the tag v1.0, and cf43fac with main and HEAD. A second line leaves 9519be4 upwards to 02386a8 with the branch power.</desc>
+  <style>
+    .commit { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .main { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .side { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 2; fill: none; }
+    .tag { fill: #ffffff; stroke: #7b8494; stroke-width: 1.2; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <path class="line" d="M 70 190 L 690 190"/>
+  <path class="line" d="M 570 190 C 610 190 620 100 690 100"/>
+  <circle class="commit" cx="70" cy="190" r="16"/>
+  <circle class="commit" cx="190" cy="190" r="16"/>
+  <circle class="commit" cx="310" cy="190" r="16"/>
+  <circle class="commit" cx="430" cy="190" r="16"/>
+  <circle class="commit" cx="570" cy="190" r="16"/>
+  <circle class="main" cx="690" cy="190" r="16"/>
+  <circle class="side" cx="690" cy="100" r="16"/>
+  <text class="code" x="70" y="228" text-anchor="middle">585aa6c</text>
+  <text class="code" x="190" y="228" text-anchor="middle">420a54b</text>
+  <text class="code" x="310" y="228" text-anchor="middle">32dd03f</text>
+  <text class="code" x="430" y="228" text-anchor="middle">83e6701</text>
+  <text class="code" x="570" y="228" text-anchor="middle">9519be4</text>
+  <text class="code" x="690" y="228" text-anchor="middle">cf43fac</text>
+  <text class="code" x="690" y="72" text-anchor="middle">02386a8</text>
+  <rect class="tag" x="538" y="242" width="64" height="24" rx="4"/>
+  <text class="code" x="570" y="259" text-anchor="middle">v1.0</text>
+  <rect class="tag" x="718" y="178" width="84" height="24" rx="4"/>
+  <text class="code" x="760" y="195" text-anchor="middle">main</text>
+  <text class="code" x="760" y="160" text-anchor="middle">HEAD</text>
+  <path class="line" d="M 760 166 L 760 176"/>
+  <rect class="tag" x="718" y="88" width="84" height="24" rx="4"/>
+  <text class="code" x="760" y="105" text-anchor="middle">power</text>
+  <text class="label" x="70" y="40">Oldest on the left, newest on the right. git log prints the newest first.</text>
+  <text class="label" x="70" y="62">--all adds the commit on power; --graph draws the split after 9519be4.</text>
+</svg>

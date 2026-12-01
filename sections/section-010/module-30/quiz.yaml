@@ -1,0 +1,151 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats132-010-03
+course_id: ATS132
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Find Who Changed A Line
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats132-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search tracked files with git grep.
+  source_readings:
+  - sections/section-010/module-30/course-010-search-the-files-with-git-grep.md
+  prompt: Which command prints every line in the tracked files that contains `speed`, with its line number?
+  options:
+  - id: a
+    text: '`git log -n speed`'
+    explanation: '`-n` limits the number of commits in the log.'
+  - id: b
+    text: '`git blame speed`'
+    explanation: '`git blame` takes a file, not a word.'
+  - id: c
+    text: '`git grep -n speed`'
+    explanation: Correct. `-n` adds the line number after the file name.
+  - id: d
+    text: '`git show -n speed`'
+    explanation: '`git show` prints commits, not search results.'
+  correct_option: c
+  explanation: '`git grep` searches the files Git tracks; `-n` adds line numbers.'
+- id: ats132-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ignore capital letters in a search.
+  source_readings:
+  - sections/section-010/module-30/course-010-search-the-files-with-git-grep.md
+  prompt: '`git grep orbit` prints nothing, but the README says `Orbit station`. Which command finds it?'
+  options:
+  - id: a
+    text: '`git grep -i orbit`'
+    explanation: Correct. `-i` ignores the difference between capital and small letters.
+  - id: b
+    text: '`git grep -w orbit`'
+    explanation: '`-w` matches whole words but is still case-sensitive.'
+  - id: c
+    text: '`git grep -l orbit`'
+    explanation: '`-l` prints only file names; the search is still case-sensitive.'
+  - id: d
+    text: '`git grep orbit --all`'
+    explanation: '`git grep` has no `--all` option for this.'
+  correct_option: a
+  explanation: '`git grep` is case-sensitive unless you add `-i`.'
+- id: ats132-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Search an older commit.
+  source_readings:
+  - sections/section-010/module-30/course-010-search-the-files-with-git-grep.md
+  prompt: Which command searches for `speed` in the files as they were at the tag `v1.0`?
+  options:
+  - id: a
+    text: '`git grep -n speed -- v1.0`'
+    explanation: After `--`, Git reads `v1.0` as a path.
+  - id: b
+    text: '`git grep -n v1.0 speed`'
+    explanation: The text to search comes first, then the commit.
+  - id: c
+    text: '`git show v1.0 | grep speed`'
+    explanation: That searches the commit's diff, not all its files.
+  - id: d
+    text: '`git grep -n speed v1.0`'
+    explanation: Correct. A commit or branch name after the text searches that version.
+  correct_option: d
+  explanation: '`git grep <text> <commit>` searches the tracked files as they were in that commit.'
+- id: ats132-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the output of git blame.
+  source_readings:
+  - sections/section-010/module-30/course-020-find-who-changed-a-line-with-git-blame.md
+  prompt: '`git blame` prints `9519be45 (Kai Okafor 2026-06-05 16:45:00 +0000 6) 4. Wait until you recieve
+    the green light.` What is `9519be45`?'
+  options:
+  - id: a
+    text: The line number
+    explanation: The line number is `6`, just before the `)`.
+  - id: b
+    text: Kai's user ID
+    explanation: Git does not store user IDs.
+  - id: c
+    text: The short hash of the commit that last changed line 6
+    explanation: Correct. `git show 9519be45` shows that commit.
+  - id: d
+    text: The date of the line
+    explanation: The date is `2026-06-05 16:45:00 +0000`.
+  correct_option: c
+  explanation: Each blame line shows the commit, the author, the commit date, the line number and the
+    line.
+- id: ats132-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Limit git blame to some lines.
+  source_readings:
+  - sections/section-010/module-30/course-020-find-who-changed-a-line-with-git-blame.md
+  prompt: Which command blames only lines 10 to 12 of `notes.md`?
+  options:
+  - id: a
+    text: '`git blame -n 10,12 notes.md`'
+    explanation: '`-n` does not select lines in `git blame`.'
+  - id: b
+    text: '`git blame notes.md:10-12`'
+    explanation: Git does not read a line range from the file name.
+  - id: c
+    text: '`git blame notes.md -10`'
+    explanation: That is not a line range.
+  - id: d
+    text: '`git blame -L 10,12 notes.md`'
+    explanation: Correct. `-L <first>,<last>` limits the lines.
+  correct_option: d
+  explanation: '`-L <first>,<last>` limits `git blame` to a range of lines.'
+- id: ats132-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Look past the last change to a line.
+  source_readings:
+  - sections/section-010/module-30/course-030-look-past-the-last-change.md
+  prompt: '`git blame -L 4,4 docking.md` names commit `cf43fac`, which only added a speed to the line.
+    How do you find who wrote the rest of the line?'
+  options:
+  - id: a
+    text: Run `git blame -L 4,4 docking.md` again.
+    explanation: The same command gives the same answer.
+  - id: b
+    text: Run `git blame -L 4,4 cf43fac~1 -- docking.md`.
+    explanation: Correct. It blames the line as it was before that change.
+  - id: c
+    text: Run `git blame -L 4,4 cf43fac -- docking.md`.
+    explanation: Blaming the same commit names `cf43fac` again.
+  - id: d
+    text: Run `git log -n 4 docking.md`.
+    explanation: That lists four commits but does not tie them to the line.
+  correct_option: b
+  explanation: Blame the parent of the last change, `<commit>~1`, to see who wrote the line before it.

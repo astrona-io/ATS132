@@ -1,0 +1,346 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats132-final
+course_id: ATS132
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats132-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Show the log in short form.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: Which option prints each commit of `git log` on one line?
+  options:
+  - id: a
+    text: '`--graph`'
+    explanation: It draws lines between commits but keeps the long form.
+  - id: b
+    text: '`--all`'
+    explanation: It adds every branch but keeps the long form.
+  - id: c
+    text: '`--oneline`'
+    explanation: Correct. It prints the short hash and the message.
+  - id: d
+    text: '`-n 1`'
+    explanation: It keeps one commit in the long form.
+  correct_option: c
+  explanation: '`git log --oneline` prints one line per commit.'
+- id: ats132-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Draw every branch.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: Which command draws the history of every branch and shows where they split?
+  options:
+  - id: a
+    text: '`git log --oneline --graph --all`'
+    explanation: Correct. `--all` adds every branch and `--graph` draws the lines.
+  - id: b
+    text: '`git log --oneline --all`'
+    explanation: It lists every branch but draws no lines.
+  - id: c
+    text: '`git log --graph`'
+    explanation: Without `--all`, only the current branch is drawn.
+  - id: d
+    text: '`git shortlog --graph`'
+    explanation: '`git shortlog` groups by author and draws no graph.'
+  correct_option: a
+  explanation: '`--graph` draws the lines and `--all` adds every branch.'
+- id: ats132-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Filter the log by path.
+  source_readings:
+  - sections/section-010/module-10/course-020-filter-the-log.md
+  prompt: Which command lists only the commits that changed `docking.md`?
+  options:
+  - id: a
+    text: '`git log --oneline --author=docking.md`'
+    explanation: '`--author` filters by author, not by file.'
+  - id: b
+    text: '`git show docking.md`'
+    explanation: Git reads the name as a revision, and `git show` shows one commit.
+  - id: c
+    text: '`git log --oneline -- docking.md`'
+    explanation: Correct. The path after `--` limits the log to that file.
+  - id: d
+    text: '`git grep docking.md`'
+    explanation: That searches file contents for the text.
+  correct_option: c
+  explanation: Put a path after `--` to see the history of one file.
+- id: ats132-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Combine log filters.
+  source_readings:
+  - sections/section-010/module-10/course-020-filter-the-log.md
+  prompt: Which command lists at most two commits by authors matching `Nova`?
+  options:
+  - id: a
+    text: '`git log --oneline --author Nova 2`'
+    explanation: Git reads `2` as a revision or path.
+  - id: b
+    text: '`git shortlog -sn Nova`'
+    explanation: Git reads `Nova` as a revision, and shortlog counts commits.
+  - id: c
+    text: '`git log --oneline -- Nova -n 2`'
+    explanation: After `--`, Git reads everything as a path.
+  - id: d
+    text: '`git log --oneline -n 2 --author=Nova`'
+    explanation: Correct. Options combine in any order before `--`.
+  correct_option: d
+  explanation: '`-n`, `--author` and `--oneline` combine freely.'
+- id: ats132-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Summarise history per author.
+  source_readings:
+  - sections/section-010/module-10/course-030-sum-up-the-history-with-shortlog.md
+  prompt: What does `git shortlog` print?
+  options:
+  - id: a
+    text: One line per commit with its hash
+    explanation: That is `git log --oneline`.
+  - id: b
+    text: The commit messages grouped by author, with a count per author
+    explanation: Correct. `-s` keeps only the counts.
+  - id: c
+    text: The lines of a file with their authors
+    explanation: That is `git blame`.
+  - id: d
+    text: The files that each commit changed
+    explanation: That is `git show --stat`.
+  correct_option: b
+  explanation: '`git shortlog` groups the commit messages by author.'
+- id: ats132-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name a commit by its hash.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: How short can a hash be when you name a commit?
+  options:
+  - id: a
+    text: One character
+    explanation: Git needs at least four characters.
+  - id: b
+    text: Seven characters exactly
+    explanation: Seven is what `--oneline` shows, but other lengths work.
+  - id: c
+    text: At least four characters, and long enough to be unique
+    explanation: Correct.
+  - id: d
+    text: Always the full 40 characters
+    explanation: Git accepts unique short forms.
+  correct_option: c
+  explanation: Any unique start of a hash with at least four characters names the commit.
+- id: ats132-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell branches and tags apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: You want a name that will always mean the release commit you just tested. What do you use?
+  options:
+  - id: a
+    text: The branch `main`
+    explanation: '`main` moves to every new commit.'
+  - id: b
+    text: '`HEAD`'
+    explanation: '`HEAD` moves when you commit or switch.'
+  - id: c
+    text: '`HEAD~1`'
+    explanation: Relative names move with `HEAD`.
+  - id: d
+    text: A tag such as `v1.0`
+    explanation: Correct. A tag stays on one commit.
+  correct_option: d
+  explanation: Tags name one commit for good; branches and `HEAD` move.
+- id: ats132-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain HEAD.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: What is `HEAD`?
+  options:
+  - id: a
+    text: The commit you are on now, usually through the branch you are on
+    explanation: Correct.
+  - id: b
+    text: The first commit of the repository
+    explanation: The first commit has no special name.
+  - id: c
+    text: The newest commit of every branch
+    explanation: Each branch has its own newest commit.
+  - id: d
+    text: A tag Git makes for each release
+    explanation: '`HEAD` is not a tag.'
+  correct_option: a
+  explanation: '`HEAD` points to the branch you are on, and that branch points to a commit.'
+- id: ats132-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count back from a name.
+  source_readings:
+  - sections/section-010/module-20/course-020-count-back-from-head.md
+  prompt: In `orbit`, `v1.0` names `9519be4` and its parent is `83e6701`. Which name gives `83e6701`?
+  options:
+  - id: a
+    text: '`v1.0`'
+    explanation: That is `9519be4` itself.
+  - id: b
+    text: '`v1.0~2`'
+    explanation: That is two commits back.
+  - id: c
+    text: '`v1.0~1`'
+    explanation: Correct. `~` works after any name.
+  - id: d
+    text: '`HEAD~1:v1.0`'
+    explanation: '`<commit>:<path>` names a file, not a commit.'
+  correct_option: c
+  explanation: '`<name>~1` is the parent of any commit name.'
+- id: ats132-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name a commit two steps back.
+  source_readings:
+  - sections/section-010/module-20/course-020-count-back-from-head.md
+  prompt: You make a new commit. Which name now points to the commit that `HEAD~1` named before?
+  options:
+  - id: a
+    text: '`HEAD~1`'
+    explanation: '`HEAD~1` now names the commit that was `HEAD` before.'
+  - id: b
+    text: '`HEAD~2`'
+    explanation: Correct. Relative names move with `HEAD`.
+  - id: c
+    text: '`HEAD`'
+    explanation: '`HEAD` is the new commit.'
+  - id: d
+    text: '`HEAD^`'
+    explanation: '`HEAD^` equals `HEAD~1`.'
+  correct_option: b
+  explanation: After a new commit, every relative name shifts one step back.
+- id: ats132-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Show what a commit changed.
+  source_readings:
+  - sections/section-010/module-20/course-030-show-a-commit.md
+  prompt: Which command lists only the files a commit changed, with a count of changed lines, instead
+    of the full diff?
+  options:
+  - id: a
+    text: '`git show --oneline`'
+    explanation: That shortens the header but keeps the diff.
+  - id: b
+    text: '`git log -n 1`'
+    explanation: That shows the header without the changes.
+  - id: c
+    text: '`git show HEAD:`'
+    explanation: That names a path in a commit.
+  - id: d
+    text: '`git show --stat`'
+    explanation: Correct. One line per changed file.
+  correct_option: d
+  explanation: '`--stat` replaces the diff with a list of changed files.'
+- id: ats132-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Show a file from another branch.
+  source_readings:
+  - sections/section-010/module-20/course-030-show-a-commit.md
+  prompt: '`power.md` exists only on the branch `power`. You are on `main`. Which command prints the file
+    without switching?'
+  options:
+  - id: a
+    text: '`git show power.md`'
+    explanation: The file is not in `main`; Git cannot find it.
+  - id: b
+    text: '`git show power:power.md`'
+    explanation: Correct. `<branch>:<path>` prints the file from that branch.
+  - id: c
+    text: '`git show power -- power.md`'
+    explanation: That shows the commit's diff, not the whole file.
+  - id: d
+    text: '`git log power power.md`'
+    explanation: That lists commits.
+  correct_option: b
+  explanation: '`git show <name>:<path>` prints a file as it is in any commit or branch.'
+- id: ats132-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search tracked files.
+  source_readings:
+  - sections/section-010/module-30/course-010-search-the-files-with-git-grep.md
+  prompt: Which statement about `git grep` is true?
+  options:
+  - id: a
+    text: It searches every file on the disk.
+    explanation: It searches only files Git tracks.
+  - id: b
+    text: It ignores capital letters by default.
+    explanation: It is case-sensitive unless you add `-i`.
+  - id: c
+    text: It searches the tracked files, and with a commit name, the files of that commit.
+    explanation: Correct.
+  - id: d
+    text: It prints the author of each matching line.
+    explanation: That is `git blame`.
+  correct_option: c
+  explanation: '`git grep` searches tracked files, in the working tree or in any commit.'
+- id: ats132-final-q14
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read git blame output.
+  source_readings:
+  - sections/section-010/module-30/course-020-find-who-changed-a-line-with-git-blame.md
+  prompt: What does `git blame` show for each line of a file?
+  options:
+  - id: a
+    text: The commit that first created the file
+    explanation: It shows the commit that last changed each line.
+  - id: b
+    text: Only lines with errors
+    explanation: It shows every line.
+  - id: c
+    text: The person who reads the file
+    explanation: It shows the commit's author.
+  - id: d
+    text: The commit that last changed the line, its author, its date and the line number
+    explanation: Correct.
+  correct_option: d
+  explanation: '`git blame` maps each line to the commit that last changed it.'
+- id: ats132-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the commit that first wrote a line.
+  source_readings:
+  - sections/section-010/module-30/course-030-look-past-the-last-change.md
+  prompt: '`git blame -L 5,5 hatch.md` names commit `fd34e07`, which only changed a number in the line.
+    The typo in the line is older. What do you run next?'
+  options:
+  - id: a
+    text: '`git blame -L 5,5 fd34e07~1 -- hatch.md`'
+    explanation: Correct. It blames the line as it was before that change.
+  - id: b
+    text: '`git blame -L 5,5 fd34e07 -- hatch.md`'
+    explanation: Blaming the same commit names `fd34e07` again.
+  - id: c
+    text: '`git show -L 5,5 hatch.md`'
+    explanation: '`git show` prints a commit, not a blame.'
+  - id: d
+    text: '`git grep -n fd34e07`'
+    explanation: That searches file contents for the text.
+  correct_option: a
+  explanation: To look past the last change, blame the parent of that commit.
