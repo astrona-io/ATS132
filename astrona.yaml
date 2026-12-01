@@ -63,7 +63,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: git-log
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Filter the log by path, find the commit that added a file and count the commits per
       author.
@@ -108,7 +108,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: git-show
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Name commits by counting back from HEAD, by a tag and by a branch, and show a commit
       and a file from another branch.
@@ -153,7 +153,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: git-blame
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find a misspelled word with git grep and the commit, author and date that first wrote
       it with git blame.
