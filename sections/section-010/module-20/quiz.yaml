@@ -1,0 +1,174 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats132-010-02
+course_id: ATS132
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Name A Commit
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats132-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a commit hash is.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: What is the 40-character hash of a commit?
+  options:
+  - id: a
+    text: A counter that grows by one with each commit
+    explanation: Git does not number commits in order.
+  - id: b
+    text: An ID that Git calculates from the commit's content, author, date, message and parent
+    explanation: Correct. Any change to these gives a different hash.
+  - id: c
+    text: A random password chosen when the repository is made
+    explanation: Hashes are calculated, not random, and they are not passwords.
+  - id: d
+    text: The name of the branch the commit was made on
+    explanation: Branch names are separate from the hash.
+  correct_option: b
+  explanation: A hash names exactly one commit, because Git calculates it from everything in that commit.
+- id: ats132-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use a short hash.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: '`git log --oneline` shows `cf43fac Set the docking speed`. Which command shows the same commit?'
+  options:
+  - id: a
+    text: '`git show cf`'
+    explanation: A short hash needs at least four characters.
+  - id: b
+    text: '`git show fac`'
+    explanation: A short hash must be the start of the hash, not the end, and at least four characters
+      long.
+  - id: c
+    text: '`git show #cf43fac`'
+    explanation: Hashes have no `#` in front of them.
+  - id: d
+    text: '`git show cf43`'
+    explanation: Correct. Any unique start of the hash with at least four characters works.
+  correct_option: d
+  explanation: Git accepts the start of a hash when it is unique and at least four characters long.
+- id: ats132-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell branches and tags apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: Which statement about branches and tags is true?
+  options:
+  - id: a
+    text: A branch moves to each new commit on it; a tag stays on one commit.
+    explanation: Correct. That is why tags mark releases.
+  - id: b
+    text: A tag moves to each new commit; a branch stays on one commit.
+    explanation: It is the other way round.
+  - id: c
+    text: Both move with each new commit.
+    explanation: A tag never moves by itself.
+  - id: d
+    text: Neither can be used where Git expects a commit.
+    explanation: Both work wherever Git expects a commit name.
+  correct_option: a
+  explanation: Branch names follow the newest commit of a line of work. Tags such as `v1.0` name one commit
+    for good.
+- id: ats132-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain HEAD.
+  source_readings:
+  - sections/section-010/module-20/course-010-hashes-branches-tags-and-head.md
+  prompt: '`cat .git/HEAD` prints `ref: refs/heads/main`. What does it tell you?'
+  options:
+  - id: a
+    text: The repository has only one branch.
+    explanation: '`HEAD` names one branch; other branches can exist.'
+  - id: b
+    text: The newest commit of the project is called `main`.
+    explanation: '`main` is a branch name, not a commit.'
+  - id: c
+    text: You are on the branch `main`, so `HEAD` means the commit `main` points to.
+    explanation: Correct. `HEAD` points to a branch, and the branch to a commit.
+  - id: d
+    text: '`HEAD` is a tag on the first commit.'
+    explanation: '`HEAD` is neither a tag nor the first commit.'
+  correct_option: c
+  explanation: '`HEAD` is the commit you are on. Usually it points to a branch, which points to a commit.'
+- id: ats132-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count back from HEAD.
+  source_readings:
+  - sections/section-010/module-20/course-020-count-back-from-head.md
+  prompt: On a straight line of commits, which pair names the same commit?
+  options:
+  - id: a
+    text: '`HEAD~2` and `HEAD^`'
+    explanation: '`HEAD^` is one commit back; `HEAD~2` is two.'
+  - id: b
+    text: '`HEAD~2` and `HEAD^^`'
+    explanation: Correct. Each `^` goes one parent back, so two carets equal `~2`.
+  - id: c
+    text: '`HEAD~1` and `HEAD`'
+    explanation: '`HEAD~1` is the parent of `HEAD`.'
+  - id: d
+    text: '`HEAD^2` and `HEAD~2`'
+    explanation: '`HEAD^2` is the second parent of a merge commit, not two steps back.'
+  correct_option: b
+  explanation: On a straight line, `~N` and N carets name the same commit. They differ only at merge commits.
+- id: ats132-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Print a file as it was in an older commit.
+  source_readings:
+  - sections/section-010/module-20/course-030-show-a-commit.md
+  prompt: Which command prints `crew.md` as it was three commits before `HEAD`, without changing your
+    files?
+  options:
+  - id: a
+    text: '`git show HEAD~3 crew.md`'
+    explanation: With a space, Git shows the commit's diff limited to `crew.md`, not the whole file.
+  - id: b
+    text: '`git restore HEAD~3 crew.md`'
+    explanation: That is not a valid restore command, and restore changes files on disk.
+  - id: c
+    text: '`git log -n 3 -- crew.md`'
+    explanation: That lists commits, not the file's content.
+  - id: d
+    text: '`git show HEAD~3:crew.md`'
+    explanation: Correct. `<commit>:<path>` prints the file as it was in that commit.
+  correct_option: d
+  explanation: '`git show <commit>:<path>` prints a whole file from a commit and leaves the working tree
+    alone.'
+- id: ats132-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a diff.
+  source_readings:
+  - sections/section-010/module-20/course-030-show-a-commit.md
+  prompt: In the diff that `git show` prints, what does a line starting with `+` mean?
+  options:
+  - id: a
+    text: The line did not change.
+    explanation: Unchanged context lines start with a space.
+  - id: b
+    text: The commit added this line.
+    explanation: Correct. Removed lines start with `-`.
+  - id: c
+    text: The line has a merge conflict.
+    explanation: Conflicts are not marked this way in `git show`.
+  - id: d
+    text: The line is longer than before.
+    explanation: Git compares whole lines; a changed line shows as `-` old and `+` new.
+  correct_option: b
+  explanation: In a diff, `-` marks a removed line, `+` an added line and a space an unchanged one.

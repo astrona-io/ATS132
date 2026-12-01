@@ -1,0 +1,6 @@
+{
+  "lab": "ats-132-lab-010-03-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/station-132-010-03-01",
+  "behavior": []
+}

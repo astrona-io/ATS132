@@ -1,0 +1,174 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats132-010-01
+course_id: ATS132
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Read The Log
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats132-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the fields of the long log.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: In the long form of `git log`, which line names the person who made the commit?
+  options:
+  - id: a
+    text: '`commit`'
+    explanation: That line holds the commit's hash.
+  - id: b
+    text: '`Author`'
+    explanation: Correct. It holds the name and the email address of the person who made the commit.
+  - id: c
+    text: '`Date`'
+    explanation: That line holds when the commit was made.
+  - id: d
+    text: The indented line under the date
+    explanation: That is the commit message.
+  correct_option: b
+  explanation: '`git log` prints the hash, the author, the date and the message of each commit.'
+- id: ats132-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Show one line per commit.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: Which command prints each commit as a short hash and its message on one line?
+  options:
+  - id: a
+    text: '`git log -n 1`'
+    explanation: '`-n 1` keeps one commit but still prints the long form.'
+  - id: b
+    text: '`git log --graph`'
+    explanation: '`--graph` draws the lines between commits; on its own it keeps the long form.'
+  - id: c
+    text: '`git shortlog`'
+    explanation: '`git shortlog` groups messages by author and shows no hashes.'
+  - id: d
+    text: '`git log --oneline`'
+    explanation: 'Correct. Each commit becomes one line: seven characters of the hash and the message.'
+  correct_option: d
+  explanation: '`--oneline` is the short form of the log.'
+- id: ats132-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Limit the log to the newest commits.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: Which command shows only the three newest commits?
+  options:
+  - id: a
+    text: '`git log -n 3`'
+    explanation: Correct. `-n 3`, or its short form `-3`, keeps at most three commits.
+  - id: b
+    text: '`git log --all 3`'
+    explanation: '`--all` adds every branch; Git reads `3` as a revision name.'
+  - id: c
+    text: '`git shortlog -n 3`'
+    explanation: In `git shortlog`, `-n` sorts authors by their number of commits.
+  - id: d
+    text: '`git log --oneline 3`'
+    explanation: Git reads `3` as a revision or path, not as a count.
+  correct_option: a
+  explanation: '`-n <number>` limits how many commits `git log` prints, newest first.'
+- id: ats132-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: See commits on every branch.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-log-and-its-short-form.md
+  prompt: You are on `main`. A colleague's commit is on the branch `power` and is not in `git log --oneline`.
+    Which command lists it and shows how the branches connect?
+  options:
+  - id: a
+    text: '`git log --oneline -n 10`'
+    explanation: More commits from `main` do not include commits that are only on `power`.
+  - id: b
+    text: '`git log --oneline --graph`'
+    explanation: Without `--all`, the log follows only the branch you are on.
+  - id: c
+    text: '`git log --oneline --graph --all`'
+    explanation: Correct. `--all` adds every branch, and `--graph` draws where they split.
+  - id: d
+    text: '`git shortlog -sn`'
+    explanation: That counts commits per author on the current branch only.
+  correct_option: c
+  explanation: '`git log` starts at `HEAD`. `--all` adds the commits of every branch, and `--graph` shows
+    the lines between them.'
+- id: ats132-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Filter the log by author.
+  source_readings:
+  - sections/section-010/module-10/course-020-filter-the-log.md
+  prompt: Which command lists only the commits whose author matches `Lena`?
+  options:
+  - id: a
+    text: '`git log --oneline -- Lena`'
+    explanation: After `--`, Git reads `Lena` as a path.
+  - id: b
+    text: '`git log --oneline Lena`'
+    explanation: Git reads `Lena` as a revision or a path, not as an author.
+  - id: c
+    text: '`git shortlog Lena`'
+    explanation: Git reads `Lena` as a revision name.
+  - id: d
+    text: '`git log --oneline --author=Lena`'
+    explanation: Correct. `--author` keeps the commits whose author name or email matches the pattern.
+  correct_option: d
+  explanation: '`--author=<pattern>` filters by the author''s name and email address. The match is case-sensitive.'
+- id: ats132-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the commit that added a file.
+  source_readings:
+  - sections/section-010/module-10/course-020-filter-the-log.md
+  prompt: '`git log --oneline -- crew.md` prints `83e6701 Add Lena to the crew` and then `420a54b Add
+    the crew list`. Which commit added `crew.md`?'
+  options:
+  - id: a
+    text: '`83e6701`, because it is listed first'
+    explanation: The log lists the newest commit first.
+  - id: b
+    text: '`420a54b`, the last line'
+    explanation: Correct. The oldest commit that changed the file, at the bottom, is the one that added
+      it.
+  - id: c
+    text: Neither; you need `git shortlog` to see that
+    explanation: The file's log already answers it.
+  - id: d
+    text: Both, because each changed the file
+    explanation: Only the oldest one could add it; the newer one changed an existing file.
+  correct_option: b
+  explanation: The log of a path runs newest first, so the commit that added the file is the last line.
+- id: ats132-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Count commits per author.
+  source_readings:
+  - sections/section-010/module-10/course-030-sum-up-the-history-with-shortlog.md
+  prompt: Which command prints the number of commits of each author, busiest first?
+  options:
+  - id: a
+    text: '`git log --author -n`'
+    explanation: '`--author` needs a pattern and does not count anything.'
+  - id: b
+    text: '`git shortlog -n 1`'
+    explanation: '`git shortlog -n` takes no number; it sorts by count.'
+  - id: c
+    text: '`git shortlog -sn`'
+    explanation: Correct. `-s` prints only the counts and `-n` sorts by them.
+  - id: d
+    text: '`git log --oneline --count`'
+    explanation: '`git log` has no such option.'
+  correct_option: c
+  explanation: '`git shortlog -s` summarises the commits per author, and `-n` sorts them by number.'

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of one git blame line</title>
+  <desc id="desc">The line 9519be45 (Kai Okafor 2026-06-05 16:45:00 +0000 6) 4. Wait until you recieve the green light. split into the commit hash, the author, the date, the line number and the line text.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .hash { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .who { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .when { fill: #e6efff; stroke: #3b6fd8; stroke-width: 1.5; }
+    .num { fill: #f3e8ff; stroke: #805ad5; stroke-width: 1.5; }
+    .main { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .commit { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 2; fill: none; }
+    .arrow { stroke: #7b8494; stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/></marker></defs>
+  <rect class="hash" x="20" y="60" width="90" height="36" rx="4"/>
+  <text class="code" x="65" y="83" text-anchor="middle">9519be45</text>
+  <rect class="who" x="120" y="60" width="110" height="36" rx="4"/>
+  <text class="code" x="175" y="83" text-anchor="middle">Kai Okafor</text>
+  <rect class="when" x="240" y="60" width="210" height="36" rx="4"/>
+  <text class="code" x="345" y="83" text-anchor="middle">2026-06-05 16:45:00 +0000</text>
+  <rect class="num" x="460" y="60" width="36" height="36" rx="4"/>
+  <text class="code" x="478" y="83" text-anchor="middle">6</text>
+  <rect class="box" x="506" y="60" width="234" height="36" rx="4"/>
+  <text class="code" x="623" y="83" text-anchor="middle">4. Wait until you recieve…</text>
+  <text class="label" x="65" y="128" text-anchor="middle">commit</text>
+  <text class="label" x="175" y="128" text-anchor="middle">author</text>
+  <text class="label" x="345" y="128" text-anchor="middle">date of the commit</text>
+  <text class="label" x="478" y="128" text-anchor="middle">line</text>
+  <text class="label" x="623" y="128" text-anchor="middle">the line today</text>
+  <text class="label" x="20" y="36">git blame -L 6,6 docking.md</text>
+  <text class="label" x="20" y="170">The commit is the last one that changed this line, not always the first one that wrote it.</text>
+</svg>
